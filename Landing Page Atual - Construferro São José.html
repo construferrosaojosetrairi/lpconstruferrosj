@@ -1,0 +1,984 @@
+
+<!doctype html>
+<html lang="pt-BR">
+<head><script data-od-sandbox-shim>(function(){
+  function makeStore(){
+    var data = {};
+    var api = {
+      getItem: function(k){ return Object.prototype.hasOwnProperty.call(data, k) ? data[k] : null; },
+      setItem: function(k, v){ data[k] = String(v); },
+      removeItem: function(k){ delete data[k]; },
+      clear: function(){ data = {}; },
+      key: function(i){ return Object.keys(data)[i] || null; }
+    };
+    Object.defineProperty(api, 'length', { get: function(){ return Object.keys(data).length; } });
+    return api;
+  }
+  function tryShim(name){
+    var works = false;
+    try { works = !!window[name] && typeof window[name].getItem === 'function'; void window[name].length; }
+    catch (_) { works = false; }
+    if (works) return;
+    try { Object.defineProperty(window, name, { configurable: true, value: makeStore() }); }
+    catch (_) { try { window[name] = makeStore(); } catch (__) {} }
+  }
+  tryShim('localStorage');
+  tryShim('sessionStorage');
+})();</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Construferro São José | Material de construção em Trairi</title>
+  <meta name="description" content="Construferro São José em Trairi-CE. Peça orçamento pelo WhatsApp, informe sua necessidade e receba atendimento para compra, retirada ou entrega próxima.">
+  <style>
+    :root {
+      --bg: #050914;
+      --panel: #080d1a;
+      --panel-soft: rgba(255,255,255,.07);
+      --fg: #ffffff;
+      --muted: rgba(255,255,255,.62);
+      --dim: rgba(255,255,255,.38);
+      --line: rgba(255,255,255,.13);
+      --navy: #061f46;
+      --blue: #0b3f8d;
+      --red: #e31b23;
+      --red-2: #ff3944;
+      --steel: #b8c0cc;
+      --white: #ffffff;
+      --font-display: "Arial Black", Impact, "Inter", system-ui, sans-serif;
+      --font-body: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-body);
+      color: var(--fg);
+      background:
+        radial-gradient(circle at 12% 0%, rgba(35, 63, 135, .55), transparent 34rem),
+        radial-gradient(circle at 92% 15%, rgba(227, 27, 35, .18), transparent 30rem),
+        linear-gradient(120deg, #121633 0%, #050914 46%, #07090d 100%);
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+    img { display: block; max-width: 100%; }
+
+    .shell {
+      width: min(100% - 28px, 1440px);
+      min-height: calc(100vh - 28px);
+      margin: 14px auto;
+      border-radius: 28px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.11);
+      background:
+        radial-gradient(circle at 50% 52%, rgba(11, 63, 141, .28), transparent 28rem),
+        radial-gradient(circle at 50% 72%, rgba(227, 27, 35, .18), transparent 25rem),
+        linear-gradient(130deg, rgba(21, 27, 50, .92), rgba(5, 9, 20, .96) 46%, rgba(6, 7, 10, .98));
+      box-shadow: 0 38px 100px rgba(0,0,0,.42);
+    }
+
+    .noise {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: .26;
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(255,255,255,.85) 0 1px, transparent 1px),
+        radial-gradient(circle at 80% 30%, rgba(255,255,255,.55) 0 1px, transparent 1px),
+        radial-gradient(circle at 34% 72%, rgba(255,255,255,.45) 0 1px, transparent 1px);
+      background-size: 180px 180px, 240px 240px, 310px 310px;
+      animation: drift 18s linear infinite;
+    }
+
+    .nav {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 28px clamp(20px, 5vw, 86px);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand img {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: #fff;
+      object-fit: contain;
+      padding: 3px;
+      box-shadow: 0 0 32px rgba(255,255,255,.13);
+    }
+
+    .brand strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 15px;
+      line-height: 1;
+      letter-spacing: .02em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .brand span {
+      display: block;
+      margin-top: 3px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .navlinks {
+      display: flex;
+      align-items: center;
+      gap: 34px;
+      color: rgba(255,255,255,.78);
+      font-size: 13px;
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .pill {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      padding: 12px 20px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.07);
+      color: var(--fg);
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: .02em;
+      cursor: pointer;
+      transition: transform .22s ease, background .22s ease, border-color .22s ease;
+    }
+
+    .pill:hover { transform: translateY(-2px); border-color: rgba(255,255,255,.28); }
+    .pill.red {
+      border: 0;
+      background: linear-gradient(135deg, var(--red), #ff4b54);
+      box-shadow: 0 18px 48px rgba(227,27,35,.32);
+    }
+
+    .hero {
+      position: relative;
+      z-index: 2;
+      min-height: calc(100vh - 106px);
+      display: grid;
+      place-items: center;
+      padding: 18px clamp(18px, 5vw, 86px) 120px;
+      text-align: center;
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 6;
+      display: grid;
+      justify-items: center;
+      transform: translateY(-48px);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.06);
+      color: rgba(255,255,255,.76);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .pulse {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--red-2);
+      box-shadow: 0 0 0 0 rgba(227,27,35,.58);
+      animation: pulse 1.8s ease-out infinite;
+    }
+
+    h1 {
+      max-width: 960px;
+      margin: 28px 0 18px;
+      font-family: var(--font-display);
+      font-size: clamp(43px, 7.2vw, 100px);
+      line-height: .92;
+      letter-spacing: -.055em;
+      text-transform: uppercase;
+    }
+
+    .lead {
+      width: min(760px, 100%);
+      margin: 0;
+      color: rgba(255,255,255,.66);
+      font-size: clamp(16px, 1.55vw, 20px);
+      line-height: 1.5;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .orbital {
+      position: absolute;
+      z-index: 1;
+      left: 50%;
+      bottom: -150px;
+      width: min(860px, 112vw);
+      aspect-ratio: 1 / .62;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    .ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background:
+        radial-gradient(ellipse at 50% 26%, transparent 0 34%, rgba(255,255,255,.06) 35%, transparent 37%),
+        radial-gradient(ellipse at 50% 26%, transparent 0 45%, rgba(227,27,35,.8) 46%, transparent 47%),
+        radial-gradient(ellipse at 46% 48%, transparent 0 54%, rgba(56, 95, 195, .95) 55%, transparent 58%),
+        radial-gradient(ellipse at 50% 54%, rgba(0,0,0,.95) 0 54%, transparent 56%);
+      filter: blur(.2px) drop-shadow(0 0 42px rgba(54, 81, 210, .38));
+      transform: perspective(760px) rotateX(58deg) rotateZ(-9deg);
+      animation: breathe 5s ease-in-out infinite;
+    }
+
+    .ring::before {
+      content: "";
+      position: absolute;
+      inset: 9% 14%;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,.13);
+      border-top-color: rgba(255,255,255,.58);
+      filter: blur(.6px);
+      animation: rotateLine 9s linear infinite;
+    }
+
+    .beam {
+      position: absolute;
+      left: 50%;
+      bottom: 28%;
+      width: min(780px, 92vw);
+      height: 72px;
+      transform: translateX(-50%) rotate(-8deg);
+      background:
+        linear-gradient(90deg, transparent, rgba(255,255,255,.38), transparent),
+        linear-gradient(90deg, transparent 10%, var(--red) 10% 22%, transparent 22% 31%, rgba(255,255,255,.68) 31% 38%, transparent 38%);
+      clip-path: polygon(0 42%, 36% 42%, 41% 55%, 100% 55%, 100% 72%, 38% 72%, 33% 59%, 0 59%);
+      opacity: .72;
+      animation: beamMove 4.8s ease-in-out infinite;
+    }
+
+    .float-card {
+      position: absolute;
+      z-index: 5;
+      width: 230px;
+      padding: 15px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.075);
+      backdrop-filter: blur(18px);
+      text-align: left;
+      box-shadow: 0 18px 56px rgba(0,0,0,.24);
+    }
+
+    .float-card small {
+      display: block;
+      color: rgba(255,255,255,.5);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .04em;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+
+    .float-card strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 19px;
+      line-height: 1;
+      letter-spacing: -.025em;
+      text-transform: uppercase;
+    }
+
+    .float-card span {
+      display: block;
+      margin-top: 9px;
+      color: rgba(255,255,255,.54);
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    .float-card.one {
+      left: clamp(18px, 8vw, 118px);
+      bottom: 64px;
+      animation: cardFloat 4.7s ease-in-out infinite;
+    }
+
+    .float-card.two {
+      right: clamp(18px, 8vw, 118px);
+      bottom: 64px;
+      animation: cardFloat 5.3s ease-in-out infinite reverse;
+    }
+
+    .arrow {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(255,255,255,.92);
+      color: #07101f;
+      font-size: 13px;
+      font-weight: 1000;
+    }
+
+    .sections {
+      background: #f4f7fb;
+      color: #07101f;
+    }
+
+    .section {
+      width: min(100% - 32px, 1180px);
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: 86px 0;
+      display: grid;
+      align-content: center;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, .9fr) minmax(280px, .56fr);
+      gap: 34px;
+      align-items: end;
+      margin-bottom: 26px;
+    }
+
+    .section h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(38px, 5.8vw, 76px);
+      line-height: .92;
+      letter-spacing: -.05em;
+      text-transform: uppercase;
+    }
+
+    .section p {
+      color: #536070;
+      font-size: 18px;
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    .proof-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 34px;
+    }
+
+    .proof {
+      min-height: 230px;
+      border-radius: 24px;
+      padding: 22px;
+      background: #fff;
+      border: 1px solid rgba(6,31,70,.12);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .proof::after {
+      content: "";
+      position: absolute;
+      width: 105px;
+      height: 13px;
+      right: -20px;
+      bottom: 22px;
+      background: var(--red);
+      transform: skewX(-35deg);
+    }
+
+    .proof b {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 25px;
+      line-height: 1;
+      letter-spacing: -.025em;
+      text-transform: uppercase;
+    }
+
+    .proof span {
+      display: block;
+      color: #647184;
+      margin-top: 12px;
+      line-height: 1.45;
+      font-size: 14px;
+    }
+
+    .qualify {
+      display: grid;
+      grid-template-columns: minmax(0, .8fr) minmax(320px, .72fr);
+      gap: 28px;
+      align-items: stretch;
+      padding: 34px;
+      border-radius: 34px;
+      background:
+        radial-gradient(circle at 88% 12%, rgba(227,27,35,.28), transparent 28rem),
+        linear-gradient(135deg, #061f46, #020812);
+      color: #fff;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .qualify::before {
+      content: "";
+      position: absolute;
+      inset: auto -72px 44px auto;
+      width: 420px;
+      height: 42px;
+      background: linear-gradient(90deg, var(--red), #ffffff, var(--red));
+      transform: skewX(-35deg);
+      opacity: .82;
+      filter: blur(.2px);
+    }
+
+    .qualify-copy {
+      position: relative;
+      z-index: 1;
+      align-self: center;
+    }
+
+    .qualify h2 {
+      margin-bottom: 18px;
+    }
+
+    .steps {
+      display: grid;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .step {
+      display: flex;
+      gap: 13px;
+      align-items: flex-start;
+      color: rgba(255,255,255,.74);
+      line-height: 1.45;
+    }
+
+    .num {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      background: var(--red);
+      color: #fff;
+      font-weight: 1000;
+      flex: 0 0 auto;
+    }
+
+    .lead-panel {
+      position: relative;
+      z-index: 1;
+      padding: 22px;
+      border-radius: 26px;
+      border: 1px solid rgba(255,255,255,.15);
+      background: rgba(255,255,255,.08);
+      backdrop-filter: blur(18px);
+    }
+
+    .lead-panel h3 {
+      margin: 0 0 8px;
+      font-family: var(--font-display);
+      font-size: 32px;
+      line-height: .95;
+      letter-spacing: -.035em;
+      text-transform: uppercase;
+    }
+
+    .lead-panel p {
+      color: rgba(255,255,255,.62);
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    form { display: grid; gap: 11px; }
+
+    label {
+      display: block;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: .08em;
+      color: rgba(255,255,255,.68);
+      text-transform: uppercase;
+      margin-bottom: 7px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      min-height: 48px;
+      border-radius: 15px;
+      border: 1px solid rgba(255,255,255,.15);
+      background: rgba(255,255,255,.09);
+      color: #fff;
+      padding: 13px 14px;
+      outline: none;
+    }
+
+    input::placeholder, textarea::placeholder { color: rgba(255,255,255,.38); }
+    select { color-scheme: dark; }
+    textarea { min-height: 78px; resize: vertical; }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: rgba(255,57,68,.85);
+      box-shadow: 0 0 0 4px rgba(227,27,35,.16);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 11px;
+    }
+
+    .submit {
+      min-height: 54px;
+      border-radius: 999px;
+      border: 0;
+      background: linear-gradient(135deg, var(--red), #ff4b54);
+      color: white;
+      font-weight: 1000;
+      cursor: pointer;
+      box-shadow: 0 20px 52px rgba(227,27,35,.34);
+      transition: transform .2s ease, filter .2s ease;
+    }
+
+    .submit:hover { transform: translateY(-2px); filter: brightness(1.04); }
+
+    .final {
+      text-align: center;
+      padding-bottom: 104px;
+    }
+
+    .final-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 36px;
+      padding: clamp(34px, 8vw, 88px) 24px;
+      color: #fff;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(227,27,35,.34), transparent 28rem),
+        linear-gradient(135deg, #081b3a, #050914);
+      border: 1px solid rgba(255,255,255,.12);
+    }
+
+    .final-card img {
+      width: 132px;
+      height: 132px;
+      object-fit: contain;
+      border-radius: 50%;
+      background: white;
+      padding: 8px;
+      margin: 0 auto 24px;
+      box-shadow: 0 0 0 12px rgba(255,255,255,.05), 0 28px 72px rgba(0,0,0,.34);
+    }
+
+    .final-card h2 {
+      max-width: 900px;
+      margin: 0 auto 18px;
+    }
+
+    .final-card p {
+      max-width: 690px;
+      margin: 0 auto 30px;
+      color: rgba(255,255,255,.68);
+    }
+
+    .whatsapp-final {
+      display: inline-flex;
+      min-height: 58px;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border-radius: 999px;
+      padding: 16px 26px;
+      background: #13b86a;
+      color: #fff;
+      font-weight: 1000;
+      box-shadow: 0 22px 58px rgba(19,184,106,.32);
+      transition: transform .22s ease;
+    }
+
+    .whatsapp-final:hover { transform: translateY(-3px); }
+
+    .footer {
+      padding: 24px clamp(18px, 5vw, 86px) 34px;
+      color: rgba(255,255,255,.46);
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    @keyframes pulse {
+      to { box-shadow: 0 0 0 13px rgba(227,27,35,0); }
+    }
+
+    @keyframes drift {
+      from { transform: translate3d(0,0,0); }
+      to { transform: translate3d(-90px, 60px,0); }
+    }
+
+    @keyframes breathe {
+      0%, 100% { transform: perspective(760px) rotateX(58deg) rotateZ(-9deg) scale(1); filter: drop-shadow(0 0 42px rgba(54, 81, 210, .38)); }
+      50% { transform: perspective(760px) rotateX(59deg) rotateZ(-5deg) scale(1.035); filter: drop-shadow(0 0 58px rgba(227,27,35,.25)); }
+    }
+
+    @keyframes rotateLine { to { transform: rotate(360deg); } }
+
+    @keyframes beamMove {
+      0%, 100% { opacity: .48; transform: translateX(-50%) rotate(-8deg) translateY(0); }
+      50% { opacity: .92; transform: translateX(-50%) rotate(-5deg) translateY(-12px); }
+    }
+
+    @keyframes cardFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-16px); }
+    }
+
+    @media (max-width: 980px) {
+      .shell { min-height: auto; }
+      .navlinks { display: none; }
+      .hero {
+        min-height: 930px;
+        align-content: start;
+        padding-top: 92px;
+      }
+      .hero-copy { transform: none; }
+      .float-card.one {
+        left: 22px;
+        bottom: 118px;
+      }
+      .float-card.two {
+        right: 22px;
+        bottom: 40px;
+      }
+      .section-head, .qualify { grid-template-columns: 1fr; }
+      .proof-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 640px) {
+      .shell {
+        width: calc(100% - 16px);
+        margin: 8px auto;
+        border-radius: 22px;
+      }
+
+      .nav { padding: 18px; }
+      .brand span { display: none; }
+      .brand strong { font-size: 12px; }
+      .brand img { width: 40px; height: 40px; }
+      .nav-actions .pill:first-child { display: none; }
+
+      .hero {
+        min-height: 980px;
+        padding-inline: 18px;
+        padding-top: 76px;
+        padding-bottom: 42px;
+        place-items: start center;
+      }
+
+      h1 { font-size: clamp(39px, 13.5vw, 62px); }
+      .lead { font-size: 15px; }
+
+      .orbital {
+        width: 760px;
+        bottom: -100px;
+      }
+
+      .float-card {
+        width: min(100% - 36px, 300px);
+        padding: 13px;
+      }
+
+      .float-card strong { font-size: 16px; }
+      .float-card.one {
+        left: 18px;
+        right: auto;
+        bottom: 148px;
+      }
+      .float-card.two {
+        left: auto;
+        right: 18px;
+        bottom: 48px;
+      }
+
+      .section {
+        width: min(100% - 24px, 1180px);
+        min-height: 100vh;
+        padding: 62px 0;
+      }
+
+      .proof-grid, .form-grid { grid-template-columns: 1fr; }
+      .proof { min-height: auto; }
+      .qualify { padding: 22px; border-radius: 26px; }
+      .final { padding-bottom: 66px; }
+      .footer { padding-inline: 18px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell" id="topo">
+    <div class="noise"></div>
+
+    <nav class="nav" aria-label="Navegação">
+      <a class="brand" href="#topo">
+        <img src="mp5zg0hg-ChatGPT-Image-11-de-mai.-de-2026_-18_55_56.png" alt="Logo Construferro São José">
+        <span>
+          <strong>Construferro São José</strong>
+          <span>Trairi-CE • Materiais de construção</span>
+        </span>
+      </a>
+
+      <div class="navlinks">
+        <a href="#atendimento">Atendimento</a>
+        <a href="#diferenciais">Diferenciais</a>
+        <a href="#pedido">Pedir orçamento</a>
+      </div>
+
+      <div class="nav-actions">
+        <a class="pill" href="#pedido">Qualificar pedido</a>
+        <a class="pill red" href="https://w.app/construferrosaojose" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </nav>
+
+    <main class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="pulse"></span> Atendimento rápido • Trairi/CE • Entrega e retirada</span>
+        <h1>Você não perde dinheiro quando compra no lugar certo.</h1>
+        <p class="lead">Sua obra não para por falta de material. Ela para por atendimento lento, orçamento enrolado, compra errada e loja que não resolve. A Construferro São José existe pra evitar exatamente isso.</p>
+
+        <div class="hero-cta">
+          <a class="pill red" href="https://w.app/construferrosaojose" target="_blank" rel="noopener">Pedir orçamento agora</a>
+          <a class="pill" href="https://w.app/construferrosaojose" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+        </div>
+      </div>
+
+      <div class="orbital" aria-hidden="true">
+        <div class="beam"></div>
+        <div class="ring"></div>
+      </div>
+
+      <article class="float-card one">
+        <span class="arrow">↗</span>
+        <small>Obra parada custa caro</small>
+        <strong>Você não pode esperar loja desorganizada.</strong>
+        <span>Cada atraso vira mais gasto, mais estresse e mais tempo perdido tentando resolver o que já deveria estar andando.</span>
+      </article>
+
+      <article class="float-card two">
+        <span class="arrow">↗</span>
+        <small>Atendimento direto</small>
+        <strong>Você fala com quem resolve rápido.</strong>
+        <span>Sem resposta demorada. Sem enrolação. Sem ficar pulando de atendimento em atendimento.</span>
+      </article>
+    </main>
+
+    <footer class="footer">
+      <span>Construferro São José • Rua Estrada para Fazenda Bom, n° 32 • Trairi-CE</span>
+      <span>Segunda a sábado, 6h às 17h • Pix, cartões e entrega próxima sob consulta</span>
+    </footer>
+  </div>
+
+  <section class="sections">
+    <section class="section" id="diferenciais">
+      <div class="section-head">
+        <h2>O material errado não sai caro. O prejuízo depois é que sai.</h2>
+        <p>Quando você compra sem direção, perde tempo, gasta duas vezes e ainda vê a obra atrasar. Por isso a Construferro São José foi construída pra entregar mais segurança, mais clareza e mais velocidade na sua compra.</p>
+      </div>
+
+      <div class="proof-grid">
+        <article class="proof">
+          <b>Você perde mais dinheiro com atraso do que com preço.</b>
+          <span>Enquanto você espera orçamento, resposta ou atendimento, sua obra continua parada. E obra parada custa caro todo dia.</span>
+        </article>
+        <article class="proof">
+          <b>Você não precisa ficar perdido pra comprar certo.</b>
+          <span>A pior compra é aquela feita na dúvida. Aqui você recebe orientação pra evitar erro, retrabalho e gasto desnecessário.</span>
+        </article>
+        <article class="proof">
+          <b>Ser mal atendido também sai caro.</b>
+          <span>Você chama, espera, insiste e ninguém resolve. Na Construferro São José, velocidade e atenção fazem parte do atendimento.</span>
+        </article>
+        <article class="proof">
+          <b>Sua obra anda melhor quando você compra com segurança.</b>
+          <span>Comprar só pelo menor preço parece vantagem... até começar o atraso, o retrabalho e a dor de cabeça.</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="pedido">
+      <div class="qualify">
+        <div class="qualify-copy">
+          <span class="eyebrow"><span class="pulse"></span> Começar atendimento</span>
+          <h2>Você não precisa perder tempo explicando tudo do zero.</h2>
+          <p>Preencha as informações principais e sua mensagem já chega organizada pra acelerar seu atendimento no WhatsApp.</p>
+
+          <div class="steps">
+            <div class="step"><span class="num">1</span><span>Você informa o que precisa.</span></div>
+            <div class="step"><span class="num">2</span><span>Nossa equipe entende seu pedido mais rápido.</span></div>
+            <div class="step"><span class="num">3</span><span>Você ganha velocidade pra continuar sua obra sem enrolação.</span></div>
+          </div>
+        </div>
+
+        <aside class="lead-panel" id="atendimento">
+          <h3>Começar meu pedido</h3>
+          <p>Quanto mais rápido você resolve o material, mais rápido sua obra anda.</p>
+
+          <form id="leadForm">
+            <div>
+              <label for="nome">Nome</label>
+              <input id="nome" name="nome" required placeholder="Seu nome">
+            </div>
+
+            <div class="form-grid">
+              <div>
+                <label for="whatsapp">WhatsApp</label>
+                <input id="whatsapp" name="whatsapp" required inputmode="tel" placeholder="(85) 99999-9999">
+              </div>
+              <div>
+                <label for="bairro">Bairro</label>
+                <input id="bairro" name="bairro" required placeholder="Seu bairro">
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div>
+                <label for="cidade">Cidade</label>
+                <input id="cidade" name="cidade" required value="Trairi">
+              </div>
+              <div>
+                <label for="tipo">Preferência</label>
+                <select id="tipo" name="tipo" required>
+                  <option value="">Escolha</option>
+                  <option>Retirar na loja</option>
+                  <option>Consultar entrega próxima</option>
+                  <option>Quero orçamento primeiro</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="necessidade">O que você precisa?</label>
+              <textarea id="necessidade" name="necessidade" placeholder="Ex.: cimento, ferro, tinta, areia, material hidráulico..."></textarea>
+            </div>
+
+            <button class="submit" type="submit">Receber atendimento agora</button>
+          </form>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section final">
+      <div class="final-card">
+        <img src="mp5zg0hg-ChatGPT-Image-11-de-mai.-de-2026_-18_55_56.png" alt="Logo Construferro São José">
+        <h2>Você não precisa de mais uma loja de material. Você precisa de uma loja que resolve.</h2>
+        <p>A Construferro São José foi criada pra acelerar sua compra, reduzir sua dor de cabeça e ajudar sua obra a continuar andando.</p>
+        <a class="whatsapp-final" id="directWhats" href="https://w.app/construferrosaojose" target="_blank" rel="noopener">Falar com a Construferro</a>
+      </div>
+    </section>
+  </section>
+
+  <script>
+    const STORE_PHONE = "5585989354397";
+    const STORE_SHORT_LINK = "https://w.app/construferrosaojose";
+    const form = document.getElementById("leadForm");
+    const phone = document.getElementById("whatsapp");
+
+    phone.addEventListener("input", () => {
+      phone.value = phone.value
+        .replace(/\D/g, "")
+        .replace(/^(\d{2})(\d)/, "($1) $2")
+        .replace(/(\d{5})(\d{1,4})$/, "$1-$2")
+        .slice(0, 15);
+    });
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const data = Object.fromEntries(new FormData(form).entries());
+      const pedido = data.necessidade && data.necessidade.trim()
+        ? data.necessidade.trim()
+        : "Cliente ainda vai detalhar o pedido pelo atendimento.";
+
+      const message = [
+        "Olá, Construferro São José.",
+        "Vim pela landing page e quero receber atendimento agora.",
+        "",
+        "PEDIDO DO CLIENTE:",
+        `Pedido/necessidade: ${pedido}`,
+        `Preferência: ${data.tipo}`,
+        "",
+        "DADOS DO CLIENTE:",
+        `Nome: ${data.nome}`,
+        `WhatsApp: ${data.whatsapp}`,
+        `Bairro: ${data.bairro}`,
+        `Cidade: ${data.cidade}`,
+        "",
+        "GANCHO PARA ATENDIMENTO:",
+        "Pode me ajudar a confirmar o material ideal, disponibilidade, forma de pagamento e melhor opção de retirada ou entrega próxima?"
+      ].join("\n");
+
+      const lead = {
+        origem: "Landing page Construferro São José",
+        criadoEm: new Date().toISOString(),
+        pedido,
+        ...data
+      };
+
+      const saved = JSON.parse(localStorage.getItem("construferro_landing_leads") || "[]");
+      saved.push(lead);
+      localStorage.setItem("construferro_landing_leads", JSON.stringify(saved));
+
+      window.open(`https://wa.me/${STORE_PHONE}?text=${encodeURIComponent(message)}`, "_blank", "noopener");
+    });
+  </script>
+</body>
+</html>
